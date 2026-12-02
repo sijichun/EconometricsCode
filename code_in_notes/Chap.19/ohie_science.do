@@ -1,7 +1,7 @@
 // replication of OHIE-Science paper
 clear frames
 set more off
-use datasets/OHIE_Science.dta
+use ../datasets/OHIE_Science.dta
 
 // 主要结果
 // 1st stage
@@ -42,4 +42,5 @@ forvalues i=1/99{
 frame fmte: line mte p if p<`max_p'*100
 frame fmte: su mte if p<`max_p'*100
 // 边际处理效应，使用半参数方法拟合propensity score的函数
-margte ed_visit_30sep2009 `controls', treatment(ohp_all_ever_30sep2009 treatment `controls') semi
+// 课堂演示省略bootstrap标准误（不改变点估计）
+margte ed_visit_30sep2009 `controls', treatment(ohp_all_ever_30sep2009 treatment `controls') semi noboot

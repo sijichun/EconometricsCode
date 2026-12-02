@@ -1,6 +1,6 @@
 // experiment_reg_hetero.do
 clear all
-use datasets/Lalonde_nsw/nsw.dta
+use ../datasets/Lalonde_nsw/nsw.dta
 
 // 去平均
 foreach v of varlist age-re75{

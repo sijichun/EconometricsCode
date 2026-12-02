@@ -1,7 +1,7 @@
 // mlogit_employ.do
 clear
 set more off
-use datasets/cfps_adult
+use ../datasets/cfps_adult
 // clean data
 keep if qg2==1 | qg2==2 | qg2==3 | qg2==4
 tab qg2

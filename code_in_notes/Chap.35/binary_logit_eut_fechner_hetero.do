@@ -27,7 +27,7 @@ program define ML_eut_hetero
 end
 
 
-use datasets/lottery_data.dta
+use ../datasets/lottery_data.dta
 local x "Female Black Hispanic Age Business GPAlow"
 local dm_x ""
 foreach v of local x{

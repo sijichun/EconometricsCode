@@ -1,5 +1,5 @@
 clear
-use datasets/HCW.dta,clear
+use ../datasets/hcw.dta,clear
 tsset time
 gen n=_n
 gen pretreat=(n<18)

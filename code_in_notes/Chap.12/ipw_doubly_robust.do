@@ -1,8 +1,8 @@
 // matching_psm.do
 clear
 set more off
-use datasets/Lalonde_nsw/nsw.dta
-append using datasets/Lalonde_nsw/cps_controls.dta
+use ../datasets/Lalonde_nsw/nsw.dta
+append using ../datasets/Lalonde_nsw/cps_controls.dta
 gen age2=age^2
 gen age3=age^3
 egen std_age2=std(age2)
@@ -23,5 +23,8 @@ cap teffects ipw (re78) (treat `controls' re75 unemployed75, logit), osample(omi
 drop if omitted
 drop omitted
 teffects ipw (re78) (treat `controls'  re75 unemployed75, logit)
-// 双向稳健
+// 双向稳健：先标记并剔除违反重叠假设的观测
+cap teffects aipw (re78 `controls' `extra_controls') (treat `controls' `extra_controls', logit), osample(omitted)
+drop if omitted
+drop omitted
 teffects aipw (re78 `controls' `extra_controls') (treat `controls' `extra_controls', logit)

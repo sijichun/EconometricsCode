@@ -3,13 +3,20 @@ clear
 set more off
 set seed 42
 * define Original Recipe EUT with CRRA and Fechner errors
-global R=500
+* 单独运行默认500次抽样并完整估计；批量冒烟测试可传入 50 1
+args n_draws smoke_test
+if "`n_draws'" == "" local n_draws 500
+if "`smoke_test'" == "" local smoke_test 0
+global R=`n_draws'
+di "Numerical integration draws: $R"
 cap program drop ML_eut_fechner_mixlogit
 program define ML_eut_fechner_mixlogit
     args lnf alpha beta vsigma tau
     tempvar r rm sigma sigmam zeta zetam y0 y1 y2 y3 euL euR Lambda
     * construct likelihood for EUT
     qui{
+		// 使用共同随机数，保证重复求值的似然一致
+		set seed 42
 		gen `Lambda' = 0
 		gen `y0' = 0
 		gen `y1' = 0
@@ -42,7 +49,15 @@ program define ML_eut_fechner_mixlogit
 	}
 end
 
-use datasets/lottery_data.dta
-ml model lf ML_eut_fechner_mixlogit (r: Choices P0left P1left P2left P3left P0right P1right P2right P3right prize0 prize1 prize2 prize3 stake id= ,freeparm) /beta /sigma /tau if Choices~=., cluster(id) technique(bfgs) 
+use ../datasets/lottery_data.dta
+local ml_technique "technique(bfgs)"
+if `smoke_test' local ml_technique ""
+ml model lf ML_eut_fechner_mixlogit (r: Choices P0left P1left P2left P3left P0right P1right P2right P3right prize0 prize1 prize2 prize3 stake id= ,freeparm) /beta /sigma /tau if Choices~=., cluster(id) `ml_technique'
 ml init /r=1 /beta=1 /sigma=0 /tau=1
-ml maximize
+if `smoke_test' {
+	di "Smoke test: evaluate model with ml check; skip full ml maximize."
+	ml check
+}
+else {
+	ml maximize
+}

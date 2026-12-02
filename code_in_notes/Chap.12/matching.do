@@ -3,7 +3,7 @@ clear
 set more off
 
 // 实验数据
-use datasets/Lalonde_nsw/nsw.dta
+use ../datasets/Lalonde_nsw/nsw.dta
 local controls "age-nodegree"
 // 事后比较
 bysort treat: su re78

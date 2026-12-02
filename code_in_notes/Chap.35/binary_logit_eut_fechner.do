@@ -26,6 +26,6 @@ program define ML_eut_fechner
 	}
 end
 
-use datasets/lottery_data.dta
+use ../datasets/lottery_data.dta
 ml model lf ML_eut_fechner (r: Choices P0left P1left P2left P3left P0right P1right P2right P3right prize0 prize1 prize2 prize3 stake = ,freeparm) /sigma if Choices~=., cluster(id) technique(bfgs) 
 ml maximize

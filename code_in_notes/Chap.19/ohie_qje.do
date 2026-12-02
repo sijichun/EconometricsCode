@@ -1,7 +1,7 @@
 // replication of OHIE-QJE paper
 clear frames
 set more off
-use datasets/OHIE_QJE.dta
+use ../datasets/OHIE_QJE.dta
 
 // LATE，不加控制变量的结果
 // 1st stage, 分母

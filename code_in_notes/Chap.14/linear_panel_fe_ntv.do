@@ -1,6 +1,6 @@
 clear
 set more off
-use datasets/NTV_Aggregate_Data_reshaped.dta
+use ../datasets/NTV_Aggregate_Data_reshaped.dta
 xtset tik_id year
 // 1995年NTV并没有成立
 gen Watch_probit_p=0
@@ -13,5 +13,5 @@ reg delta_Votes_SPS_ delta_Watch_probit_p i.year if year!=2003, cluster(region)
 reghdfe Votes_SPS_ Watch_probit_p i.year if year!=2003, absorb(i.tik_id) cluster(region)
 // 使用96年人口进行加权
 gen pop96t=population if year==1996
-egen pop96=mean(pop96), by(tik_id)
+egen pop96=mean(pop96t), by(tik_id)
 reghdfe Votes_SPS_ Watch_probit_p i.year if year!=2003 [aw=pop96], absorb(i.tik_id) cluster(region)

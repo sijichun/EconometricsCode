@@ -1,7 +1,7 @@
 // ntv_ddml.do
 clear
 set more off
-python set exec /opt/Anaconda/bin/python3
+capture python set exec /opt/Anaconda/bin/python3
 use ../datasets/NTV_Aggregate_Data_reshaped.dta
 tsset tik_id year
 // 控制变量

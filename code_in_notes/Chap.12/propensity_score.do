@@ -3,7 +3,7 @@ clear
 set more off
 
 // 实验数据
-use datasets/Lalonde_nsw/nsw.dta
+use ../datasets/Lalonde_nsw/nsw.dta
 gen age2=age^2
 local controls "age-nodegree age2"
 //Logit估计
@@ -20,7 +20,7 @@ reg re78 treat, r
 
 
 // 包含非实验数据
-append using datasets/Lalonde_nsw/cps_controls.dta
+append using ../datasets/Lalonde_nsw/cps_controls.dta
 replace age2=age^2
 //Logit估计
 logit treat `controls'
@@ -47,11 +47,15 @@ foreach v of varlist `polynomial_control'{
 lasso logit treat `controls', grid(5)
 local post_vars=e(allvars_sel)
 di "`post_vars'"
-//post-estimation
-logit treat e(`post_vars')
-predict ps_4
-//matching
-teffects psmatch (re78) (treat `post_vars')
+//post-estimation：若Lasso选择空模型，则跳过后选择Logit与匹配
+if "`post_vars'" == "" | "`post_vars'" == "." {
+	di "Lasso selects an empty model; skip post-selection logit and matching."
+}
+else {
+	logit treat `post_vars'
+	predict ps_4
+	teffects psmatch (re78) (treat `post_vars')
+}
 //使用指定的propensity score
 gen trans_ps2=log(ps_2/(1-ps_2))
 bysort treat: su ps_2

@@ -1,7 +1,7 @@
 // ddml_nsw.do
 clear
 set more off
-python set exec /opt/Anaconda/bin/python3
+capture python set exec /opt/Anaconda/bin/python3
 use ../datasets/Lalonde_nsw/nsw.dta
 // append using ../datasets/Lalonde_nsw/cps_controls.dta
 local controls "age-nodegree"

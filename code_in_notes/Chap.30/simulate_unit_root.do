@@ -12,5 +12,7 @@ forvalues i=1/15{
 }
 tsline x*, legend(off)
 graph export simulate_unit_root.pdf, replace
+graph drop _all
 ac x2
 graph export simulate_unit_root_ac.pdf, replace
+graph drop _all

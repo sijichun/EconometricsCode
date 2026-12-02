@@ -10,38 +10,50 @@ EconometricsCode/
 │   ├── Chap.1/         # 第 1 章（一元线性回归：拟合与预测）
 │   ├── Chap.2/         # 第 2 章（拟合优度与模型选择）
 │   ├── ...             # 其他章节
-│   ├── Chap.29/        # 第 29 章（非平稳时间序列与单位根过程）
+│   ├── Chap.35/        # 第 35 章（离散选择）
 │   ├── datasets/       # 数据集（.dta / .csv）
 │   └── Run_ALL.do      # 一键运行全部章节代码
-├── notebooks/          # 与 code_in_notes 镜像的 PyStata 教学 notebook
-│   ├── Chap.n/         # 与 code_in_notes/Chap.n 一一对应
-│   └── PyStata.md      # PyStata 配置与使用说明
-└── code_in_jupyter/    # 少量独立的 Jupyter 示例（历史遗留）
+└── notebooks/          # 与 code_in_notes 镜像的 PyStata 教学 notebook
+    ├── Chap.n/         # 与 code_in_notes/Chap.n 一一对应
+    └── PyStata.md      # PyStata 配置与使用说明
 ```
 
 ## 讲义中的 Stata 代码（code_in_notes/）
 
-讲义中展示的 Stata 代码按章节整理在 `Chap.n/` 子目录（n 为讲义实际章号，如 `Chap.1`、`Chap.4`、`Chap.29`）：
+讲义中展示的 Stata 代码按章节整理在 `Chap.n/` 子目录（n 为 `Main.lyx` 中的实际章号，如 `Chap.1`、`Chap.4`、`Chap.35`；没有代码的章节不建目录，编号无需连续）：
 
 - 每个章节子文件夹中为讲义中使用的 `.do` 文件及其生成的 `.pdf` 图形；
 - 数据集统一放在 `code_in_notes/datasets/`；
 - 章节目录下的 `.do` 文件通过 `../datasets/<name>.dta` 引用数据；
 - [Run_ALL.do](code_in_notes/Run_ALL.do) 可依次运行全部章节的示例代码
-  （`local root = c(pwd)` + 逐章 `cd` 后 `do`）；
-- 根目录下还有少量未被讲义直接引用的 `.do` 文件，作为补充示例保留。
+  （`local root = c(pwd)` + 逐章 `cd` 后 `do`；每个脚本前执行 `graph drop _all`，
+  避免批量运行时图对象累积导致崩溃）。本机 Stata/MP 连续绘图仍会出现段错误，
+  完整批量验证使用 `xvfb-run -a /opt/Stata/stata-se -b do Run_ALL.do`
+  （Stata/SE + Xvfb）；其他机器按安装路径调整。
+  最后的混合 Logit 在批量冒烟测试中使用 50 次数值积分抽样并只执行 `ml check`，
+  不宣称完成完整 ML 收敛；单独运行 `mix_logit_eut_fechner.do` 时默认使用 500 次并执行
+  `ml maximize`。程序内部使用共同随机数，保证重复求值的似然一致。
 
 ### 首次运行前的准备
 
-部分示例使用了 Stata 用户命令（如 `reghdfe`、`outreg2`、`esttab`、`ddml`、`pystacked`、`poivregress`、`lasso` 等），首次运行前可用 `ssc install` 安装：
+部分示例使用了 Stata 用户命令（如 `reghdfe`、`regife`、`xtabond2`、`outreg2`、`esttab`、`ddml`、`pystacked`、`poivregress`、`lasso` 等），首次运行前可用 `ssc install` 安装：
 
 ```stata
 ssc install reghdfe
+ssc install regife
+ssc install xtabond2
 ssc install outreg2
 ssc install estout
 ssc install ddml
 ssc install pystacked
 ssc install poivregress
 ssc install lassopack
+```
+
+`Chap.19/ohie_science.do` 还使用 Stata Journal 的 `margte` 命令（`st0331` 包）：
+
+```stata
+net install st0331, from("https://www.stata-journal.com/software/sj14-1") replace
 ```
 
 使用 `pystacked` / `ddml`（基于 Python 的机器学习方法）前，需要把 Stata 的 Python 指向带 `scikit-learn` 的解释器（如 Anaconda）：
@@ -70,7 +82,3 @@ python set exec /opt/Anaconda/bin/python3
   - `Lalonde_nsw/`、`OHIE_QJE.dta`、`NTV_Aggregate_Data_reshaped.dta` 等：经典计量经济学实验/准实验数据；
   - 其他论文复现所用数据。
 - `2017中国家庭金融调查问卷.pdf` 是 CHFS 2017 的调查问卷，供查阅变量含义。
-
-## code_in_jupyter
-
-历史遗留的少量独立 Jupyter 示例，与讲义不严格对应；新内容请优先参考 `notebooks/`。

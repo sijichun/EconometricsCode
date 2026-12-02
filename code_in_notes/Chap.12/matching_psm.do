@@ -1,8 +1,8 @@
 // matching_psm.do
 clear
 set more off
-use datasets/Lalonde_nsw/nsw.dta
-append using datasets/Lalonde_nsw/cps_controls.dta
+use ../datasets/Lalonde_nsw/nsw.dta
+append using ../datasets/Lalonde_nsw/cps_controls.dta
 gen age2=age^2
 gen age3=age^3
 egen std_age2=std(age2)

@@ -26,6 +26,6 @@ program define ML_eut
 	}
 end
 
-use datasets/lottery_data.dta
+use ../datasets/lottery_data.dta
 ml model lf ML_eut (r: Choices P0left P1left P2left P3left P0right P1right P2right P3right prize0 prize1 prize2 prize3 stake = ,freeparm) if Choices~=., cluster(id) technique(bfgs) 
 ml maximize

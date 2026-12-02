@@ -1,7 +1,7 @@
 clear
 set more off
 set matsize 10000
-use datasets/DDCGdata_final
+use ../datasets/DDCGdata_final
 // 国家代码
 egen ccode=group(wbcode)
 // 设置面板结构

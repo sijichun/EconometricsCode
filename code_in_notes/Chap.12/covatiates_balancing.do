@@ -1,6 +1,8 @@
 // cavatiates_balancing.do
 clear all
-use datasets/Lalonde_nsw/nsw.dta
+// 调用第11章目录中的 fishers_p 与 gen_rank
+adopath ++ "../Chap.11"
+use ../datasets/Lalonde_nsw/nsw.dta
 
 foreach v of varlist age-re75{
 	qui{

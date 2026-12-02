@@ -10,6 +10,7 @@ gen rr=log(clsprc)-log(L.clsprc)
 label variable rr "对数收益率"
 line rr date
 graph export arch_line.pdf, replace
+graph drop _all
 // ARCH(5)
 arch rr, arch(1/5)
 predict sigma2_arch, variance
@@ -34,5 +35,6 @@ label variable sigma_tgarch "GJR"
 tsset date
 tsline sigma_*, legend(ring(0) position(11) bmargin(large))
 graph export arch_sigma.pdf, replace
+graph drop _all
 // GARCH-M
 arch rr, arch(1) garch(1) archm

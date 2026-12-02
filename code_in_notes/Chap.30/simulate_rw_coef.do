@@ -28,5 +28,7 @@ frame change betas
 // twoway (hist b1, color(gs3)) (hist b2, color(gs7%60)) (hist b3, color(gs12%60)), legend(label(1 "T=500") label(2 "T=1500") label(3 "T=5000")) xline(1)
 twoway (kdensity b1, lp(solid) lc(gs0)) (kdensity b2,lp(dash) lc(gs0)) (kdensity b3, lp("-..-") lc(gs0)), legend(label(1 "T=500") label(2 "T=1500") label(3 "T=5000")) xline(0)
 graph export simulate_rw_coef.pdf, replace
+graph drop _all
 twoway (kdensity v1, lp(solid) lc(gs0)) (kdensity v2,lp(dash) lc(gs0)) (kdensity v3, lp("-..-") lc(gs0)), legend(label(1 "T=500") label(2 "T=1500") label(3 "T=5000")) xline(0)
 graph export simulate_rw_coef_T.pdf, replace
+graph drop _all

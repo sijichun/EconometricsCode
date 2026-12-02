@@ -16,16 +16,27 @@ egen days=count(stkcd), by(stkcd)
 drop if days<180
 // 直方图
 foreach c in 600519 66 600009{
-	line rr date if stkcd==`c' //& date>date("2006-01-01","YMD")
+	// 每次只把单只股票的小样本放入绘图frame
+	frame put stkcd date t rr rr2 if stkcd==`c', into(plot)
+	frame change plot
+	tsset t
+	line rr date
 	graph export stock_return_`c'.pdf, replace
-	ac rr if stkcd==`c'
+	graph drop _all
+	ac rr
 	graph export stock_return_ac_`c'.pdf, replace
-	ac rr2 if stkcd==`c'
+	graph drop _all
+	ac rr2
 	graph export stock_return_ac2_`c'.pdf, replace
-	qnorm rr if stkcd==`c'
+	graph drop _all
+	qnorm rr
 	graph export stock_return_qq_`c'.pdf, replace
-	hist rr if stkcd==`c', normal
+	graph drop _all
+	hist rr, normal
 	graph export stock_return_hist_`c'.pdf, replace
+	graph drop _all
+	frame change default
+	frame drop plot
 }
 // 计算每只股票的收益率的描述性统计
 statsby mean=r(mean) sd=r(sd) skew=r(skewness) kurt=r(kurtosis), by(stkcd) saving(stock_return_facts.dta, replace): su rr, de

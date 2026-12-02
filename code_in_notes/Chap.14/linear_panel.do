@@ -1,6 +1,6 @@
 clear
 set more off
-use datasets/citydata.dta
+use ../datasets/citydata.dta
 ** 声明面板数据
 xtset CityCode Year
 ** 产生新变量

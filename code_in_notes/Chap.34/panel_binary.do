@@ -1,7 +1,7 @@
 clear
 set more off
 *** gen data ***
-use datasets/soep_female_labor
+use ../datasets/soep_female_labor
 replace husworkhour=husworkhour/1000
 gen logIncome=log(income)
 egen AveIncome=mean(income),by(persnr)

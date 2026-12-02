@@ -1,7 +1,7 @@
 // binary_logit_lottery.do
 clear
 set more off
-use datasets/lottery_data.dta
+use ../datasets/lottery_data.dta
 
 // 计算lottery的期望与方差
 gen eiL = P0left*prize0  + P1left*prize1  + P2left*prize2  + P3left*prize3

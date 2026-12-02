@@ -1,6 +1,6 @@
 // lasso_iv.do
 clear all
-set maxvar 100000
+set maxvar 32767
 use ../datasets/chfs_ind.dta,clear
 gen exper=a3007
 gen exper2=exper^2

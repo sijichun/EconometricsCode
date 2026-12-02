@@ -1,6 +1,6 @@
 // ljung-box_test.do
 
-use datasets/stock_price, clear
+use ../datasets/stock_price, clear
 keep if stkcd==600519
 // 设定时间并计算收益率
 sort date

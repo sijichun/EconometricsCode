@@ -3,8 +3,8 @@
 // 重新打开数据（由于上面删除了一些观测）
 clear
 set more off
-use datasets/Lalonde_nsw/nsw.dta
-append using datasets/Lalonde_nsw/cps_controls.dta
+use ../datasets/Lalonde_nsw/nsw.dta
+append using ../datasets/Lalonde_nsw/cps_controls.dta
 local controls "age-nodegree"
 gen unemployed75=re75==0
 // 简单比较
