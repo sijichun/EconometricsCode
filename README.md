@@ -12,7 +12,7 @@ EconometricsCode/
 │   ├── ...             # 其他章节
 │   ├── Chap.35/        # 第 35 章（离散选择）
 │   ├── datasets/       # 数据集（.dta / .csv）
-│   └── Run_ALL.do      # 一键运行全部章节代码
+│   └── Run_ALL.do      # 一键运行全部图片生成脚本
 └── notebooks/          # 与 code_in_notes 镜像的 PyStata 教学 notebook
     ├── Chap.n/         # 与 code_in_notes/Chap.n 一一对应
     └── PyStata.md      # PyStata 配置与使用说明
@@ -25,14 +25,16 @@ EconometricsCode/
 - 每个章节子文件夹中为讲义中使用的 `.do` 文件及其生成的 `.pdf` 图形；
 - 数据集统一放在 `code_in_notes/datasets/`；
 - 章节目录下的 `.do` 文件通过 `../datasets/<name>.dta` 引用数据；
-- [Run_ALL.do](code_in_notes/Run_ALL.do) 可依次运行全部章节的示例代码
-  （`local root = c(pwd)` + 逐章 `cd` 后 `do`；每个脚本前执行 `graph drop _all`，
-  避免批量运行时图对象累积导致崩溃）。本机 Stata/MP 连续绘图仍会出现段错误，
+- [Run_ALL.do](code_in_notes/Run_ALL.do) 只依次运行实际包含 `graph export` 的图片生成脚本；
+  仅计算或仅绘图但不导出的脚本不纳入。主脚本使用 `local root = c(pwd)` 逐章切换目录，
+  通过独立 Stata/SE 子进程运行图片脚本，并在每个脚本前执行 `graph drop _all`，
+  避免长进程图形状态导致批量绘图崩溃。
+  本机 Stata/MP 连续绘图仍会出现段错误，
   完整批量验证使用 `xvfb-run -a /opt/Stata/stata-se -b do Run_ALL.do`
   （Stata/SE + Xvfb）；其他机器按安装路径调整。
-  最后的混合 Logit 在批量冒烟测试中使用 50 次数值积分抽样并只执行 `ml check`，
-  不宣称完成完整 ML 收敛；单独运行 `mix_logit_eut_fechner.do` 时默认使用 500 次并执行
-  `ml maximize`。程序内部使用共同随机数，保证重复求值的似然一致。
+  `mix_logit_eut_fechner.do` 默认使用 500 次数值积分抽样并执行 `ml maximize`；
+  需要快速模型检查时可手动运行 `do mix_logit_eut_fechner.do 50 1`（仅执行 `ml check`）。
+  程序内部使用共同随机数，保证重复求值的似然一致。
 
 ### 首次运行前的准备
 
