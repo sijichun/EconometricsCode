@@ -7,7 +7,7 @@ xtset tik_id year
 gen Watch_probit_p=0
 replace Watch_probit_p=Watch_probit if year==1999
 // LSDV回归
-reghdfe Votes_SPS_ Watch_probit_p i.year if year!=2003, absorb(i.tik_id) cluster(region)
+reghdfe Votes_SPS_ Watch_probit_p if year!=2003, absorb(tik_id year) cluster(region)
 // xtreg 回归
 xtreg Votes_SPS_ Watch_probit_p i.year if year!=2003, fe cluster(region)
 // 使用一阶差分
